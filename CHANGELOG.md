@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `table` and `column_widths` accept any iterable of rows, so a generator or a database
+  cursor works instead of failing on the second pass.
+
 ## 0.1.0
 
 - `width`, `char_width`, `pad` and `truncate` measure and fill on the cells a terminal draws,
