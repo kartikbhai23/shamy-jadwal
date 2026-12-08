@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `table()` no longer raises `IndexError` when the header row has more columns than the data.
+  Headers now count when sizing columns, short rows are padded as before, and a table of headers
+  alone renders. In #5.
+
 ## 0.1.1
 
 - `table` and `column_widths` accept any iterable of rows, so a generator or a database
