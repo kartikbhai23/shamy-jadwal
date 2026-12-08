@@ -108,6 +108,29 @@ def test_every_line_of_a_plain_table_is_the_same_width():
     assert len(lengths) == 1, rendered
 
 
+def test_a_cell_with_a_newline_stays_on_one_line():
+    # header + rule + two data rows; the issue's suggested "three" omits the rule.
+    rendered = table([["a\nb", "1"], ["c", "2"]], headers=["h1", "h2"])
+    lines = rendered.splitlines()
+    assert len(lines) == 4, rendered
+    assert len({width(line) for line in lines}) == 1, rendered
+
+
+def test_a_cell_with_a_carriage_return_is_handled_the_same_way():
+    rendered = table([["a\r\nb", "1"], ["c", "2"]], headers=["h1", "h2"])
+    lines = rendered.splitlines()
+    assert len(lines) == 4, rendered
+    assert len({width(line) for line in lines}) == 1, rendered
+
+
+def test_a_cell_with_a_tab_stays_on_one_line():
+    rendered = table([["a\tb", "1"], ["c", "2"]], headers=["h1", "h2"])
+    lines = rendered.splitlines()
+    assert len(lines) == 4, rendered
+    assert len({width(line) for line in lines}) == 1, rendered
+    assert "\t" not in rendered, rendered
+
+
 def test_a_boxed_table_has_a_border():
     rendered = table(ROWS, style="box")
     assert rendered.splitlines()[0].startswith("\u250c")

@@ -22,6 +22,12 @@ STYLES = {
 }
 
 
+def _one_line(cell) -> str:
+    """A cell never carries a line break: it would split the row while drawing it."""
+    return (str(cell).replace("\r\n", " ").replace("\n", " ")
+            .replace("\r", " ").replace("\t", " "))
+
+
 def _cells(rows, headers=None):
     """Every row as a list of strings, and the number of columns.
 
@@ -30,7 +36,7 @@ def _cells(rows, headers=None):
     """
     rows = list(rows)  # Width calculation and rendering both need to traverse the rows.
     width_count = max(max((len(row) for row in rows), default=0), len(headers or []))
-    return [[str(cell) for cell in row] + [""] * (width_count - len(row)) for row in rows], width_count
+    return [[_one_line(cell) for cell in row] + [""] * (width_count - len(row)) for row in rows], width_count
 
 
 def column_widths(rows, headers=None):
@@ -55,6 +61,8 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
     column; the default is left. ``max_width`` caps a column and truncates the cells in it with
     an ellipsis, which is what keeps a wide terminal table readable. ``style`` is ``"plain"``
     for two spaces between columns, or ``"box"`` for a drawn border.
+    A line break (``\\r\\n``, ``\\n`` or ``\\r``) or a tab inside a cell becomes a space before
+    measuring and drawing, so a cell cannot split its row or make a column drift.
     """
     if style not in STYLES:
         raise ValueError("unknown style %r; use %s" % (style, ", ".join(sorted(STYLES))))
