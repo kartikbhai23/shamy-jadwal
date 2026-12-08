@@ -1,6 +1,13 @@
 # shamy-jadwal
 
+[![PyPI version](https://img.shields.io/pypi/v/shamy-jadwal.svg)](https://pypi.org/project/shamy-jadwal/)
+[![Python versions](https://img.shields.io/pypi/pyversions/shamy-jadwal.svg)](https://pypi.org/project/shamy-jadwal/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![tests](https://github.com/omarelshamy25x/shamy-jadwal/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-jadwal/actions/workflows/tests.yml)
+
 Tables that line up when the text is Arabic, and CSV files Excel opens without turning it into noise.
+
+جداول تصطف فيها الأعمدة العربية، وملفات CSV يفتحها Excel بدون رموز غريبة.
 
 Two problems that only show up once the text is Arabic. A table built by counting characters
 drifts, because a vowel mark takes no room on screen but one code point each. A CSV written as
