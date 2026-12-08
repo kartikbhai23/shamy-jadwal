@@ -28,6 +28,8 @@ pip install shamy-jadwal
 
 Or clone it and `pip install -e .` if you want to work on it.
 
+The other libraries in this family: shamy-arabic-nlp (normalization and Arabizi), shamy-huruf (spelling folding), shamy-tashkeel (vowel marks), shamy-tashih (typo repair), shamy-tarqim (punctuation), shamy-taqsim (clitics), shamy-arqam (digits and numbers), shamy-hijri (Umm al-Qura dates), shamy-waqt (relative time), shamy-jadwal (tables).
+
 ## What it does
 
 - `width(text)` is how many terminal cells a string takes: Arabic vowel marks, the tatweel, the
