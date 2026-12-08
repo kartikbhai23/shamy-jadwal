@@ -159,6 +159,18 @@ def test_short_rows_are_padded_to_the_widest_row():
     assert len(rendered.splitlines()) == 2
 
 
+def test_a_header_wider_than_the_rows_renders_every_column():
+    rendered = table([["a"]], headers=["x", "y"])
+    assert "x" in rendered and "y" in rendered
+    assert len({width(line) for line in rendered.splitlines()}) == 1
+
+
+def test_headers_alone_render_a_header_row():
+    rendered = table([], headers=["x", "y"])
+    assert "x" in rendered and "y" in rendered
+    assert len({width(line) for line in rendered.splitlines()}) == 1
+
+
 # --- csv -------------------------------------------------------------------
 
 
@@ -240,6 +252,13 @@ def test_the_cli_renders_a_csv_as_a_table(tmp_path):
     out = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--headers"], capture_output=True, check=True)
     assert "محمد" in out.stdout
     assert len({width(line) for line in out.stdout.strip().splitlines()}) == 1
+
+
+def test_the_cli_renders_a_header_wider_than_its_data(tmp_path):
+    path = tmp_path / "data.csv"
+    write_csv(path, [["a", "1"]], headers=["name", "number", "note"])
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--headers"], capture_output=True, check=True)
+    assert "note" in out.stdout
 
 
 def test_the_cli_reports_the_encoding(tmp_path):
