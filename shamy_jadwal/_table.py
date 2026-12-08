@@ -22,30 +22,27 @@ STYLES = {
 }
 
 
-def _cells(rows):
+def _cells(rows, headers=None):
     """Every row as a list of strings, and the number of columns.
 
     Materialize first because finding the maximum row length and converting rows both traverse
     the input.
     """
     rows = list(rows)  # Width calculation and rendering both need to traverse the rows.
-    if not rows:
-        return [], 0
-    width_count = max(len(row) for row in rows)
+    width_count = max(max((len(row) for row in rows), default=0), len(headers or []))
     return [[str(cell) for cell in row] + [""] * (width_count - len(row)) for row in rows], width_count
 
 
 def column_widths(rows, headers=None):
     """The widest cell in each column, headers included."""
-    cells, count = _cells(rows)
+    cells, count = _cells(rows, headers)
     widths = [0] * count
     for row in cells:
         for index, cell in enumerate(row):
             widths[index] = max(widths[index], width(cell))
     if headers:
         for index, header in enumerate(headers):
-            if index < count:
-                widths[index] = max(widths[index], width(str(header)))
+            widths[index] = max(widths[index], width(str(header)))
     return widths
 
 
@@ -62,7 +59,7 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
     if style not in STYLES:
         raise ValueError("unknown style %r; use %s" % (style, ", ".join(sorted(STYLES))))
     rows = list(rows)  # Materialize because column sizing and rendering both traverse it.
-    cells, count = _cells(rows)
+    cells, count = _cells(rows, headers)
     if not count:
         return ""
     widths = column_widths(rows, headers)
