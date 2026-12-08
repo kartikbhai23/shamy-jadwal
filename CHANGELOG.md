@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A line break or a tab inside a cell becomes a space before a table is measured and drawn, so
+  one cell cannot split its row or make the columns drift. In #6.
 - `table()` no longer raises `IndexError` when the header row has more columns than the data.
   Headers now count when sizing columns, short rows are padded as before, and a table of headers
   alone renders. In #5.
