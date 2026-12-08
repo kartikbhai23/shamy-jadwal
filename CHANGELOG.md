@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - `table` and `column_widths` accept any iterable of rows, so a generator or a database
-  cursor works instead of failing on the second pass.
+  cursor works instead of failing on the second pass. Fix by @Abdulrehman1978 in #2.
 
 ## 0.1.0
 
